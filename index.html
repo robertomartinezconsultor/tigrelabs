@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TIGRELABS — AI Automation & Bot Development | San Antonio TX</title>
+  <meta name="description" content="TIGRELABS builds intelligent bots, AI automations, and custom web systems for small businesses in San Antonio TX. Lead engines, marketing bots, and more.">
+  <meta property="og:title" content="TIGRELABS — AI Automation for Small Business">
+  <meta property="og:description" content="We build bots that work while you sleep. Lead capture, follow-up, content, trading monitors and more.">
+  <meta property="og:type" content="website">
+  <style>
+    :root {
+      --orange: #FF6B00;
+      --dark: #0A0A0F;
+      --darker: #060609;
+      --card: #12121A;
+      --border: #1E1E2E;
+      --text: #E0E0F0;
+      --muted: #7070A0;
+      --accent: #FF8C3A;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--orange); text-decoration: none; }
+    a:hover { color: var(--accent); }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      background: rgba(10,10,15,0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .logo {
+      font-size: 1.4rem; font-weight: 900; letter-spacing: 2px;
+      color: #fff;
+    }
+    .logo span { color: var(--orange); }
+    .nav-links { display: flex; gap: 2rem; align-items: center; }
+    .nav-links a { color: var(--muted); font-size: 0.9rem; transition: color 0.2s; }
+    .nav-links a:hover { color: #fff; }
+    .nav-cta {
+      background: var(--orange); color: #fff !important;
+      padding: 0.5rem 1.2rem; border-radius: 6px; font-weight: 600;
+    }
+    .nav-cta:hover { background: var(--accent); color: #fff !important; }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding: 6rem 5% 4rem;
+      background: radial-gradient(ellipse at 50% 0%, rgba(255,107,0,0.12) 0%, transparent 70%);
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23FF6B00' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-content { position: relative; max-width: 800px; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,107,0,0.15); border: 1px solid rgba(255,107,0,0.3);
+      color: var(--orange); padding: 0.3rem 1rem; border-radius: 20px;
+      font-size: 0.8rem; font-weight: 700; letter-spacing: 2px;
+      text-transform: uppercase; margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 900; line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 .highlight {
+      background: linear-gradient(135deg, var(--orange), #FF3D00);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p {
+      font-size: 1.2rem; color: var(--muted); max-width: 600px;
+      margin: 0 auto 2.5rem;
+    }
+    .hero-ctas { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      background: var(--orange); color: #fff;
+      padding: 0.9rem 2rem; border-radius: 8px;
+      font-weight: 700; font-size: 1rem;
+      transition: transform 0.2s, background 0.2s;
+      display: inline-block;
+    }
+    .btn-primary:hover { background: var(--accent); transform: translateY(-2px); color: #fff; }
+    .btn-secondary {
+      background: transparent; color: var(--text);
+      padding: 0.9rem 2rem; border-radius: 8px;
+      font-weight: 600; font-size: 1rem;
+      border: 1px solid var(--border);
+      transition: border-color 0.2s, transform 0.2s;
+      display: inline-block;
+    }
+    .btn-secondary:hover { border-color: var(--orange); color: var(--orange); transform: translateY(-2px); }
+
+    /* STATS BAR */
+    .stats-bar {
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 2rem 5%;
+      display: flex; justify-content: center;
+      gap: 4rem; flex-wrap: wrap;
+    }
+    .stat { text-align: center; }
+    .stat-num { font-size: 2rem; font-weight: 900; color: var(--orange); }
+    .stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 0.2rem; }
+
+    /* SECTIONS */
+    section { padding: 5rem 5%; max-width: 1200px; margin: 0 auto; }
+    .section-title { font-size: 0.8rem; font-weight: 700; color: var(--orange); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 0.8rem; }
+    h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 900; margin-bottom: 1rem; }
+    .subtitle { color: var(--muted); font-size: 1.1rem; max-width: 550px; margin-bottom: 3rem; }
+
+    /* SERVICES */
+    .services { background: var(--darker); padding: 5rem 5%; }
+    .services-inner { max-width: 1200px; margin: 0 auto; }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .service-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 2rem;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .service-card:hover { border-color: var(--orange); transform: translateY(-4px); }
+    .service-icon {
+      font-size: 2rem; margin-bottom: 1rem;
+      width: 56px; height: 56px;
+      background: rgba(255,107,0,0.1); border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .service-card h3 { font-size: 1.2rem; font-weight: 700; margin-bottom: 0.6rem; }
+    .service-card p { color: var(--muted); font-size: 0.95rem; }
+
+    /* HOW IT WORKS */
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem; margin-top: 3rem;
+    }
+    .step { text-align: center; }
+    .step-num {
+      font-size: 3rem; font-weight: 900;
+      color: rgba(255,107,0,0.15); line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+    .step h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .step p { color: var(--muted); font-size: 0.9rem; }
+
+    /* BOTS STACK */
+    .bots-section { background: var(--darker); padding: 5rem 5%; }
+    .bots-inner { max-width: 1200px; margin: 0 auto; }
+    .bots-list {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem; margin-top: 2rem;
+    }
+    .bot-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.2rem 1.5rem;
+      display: flex; align-items: flex-start; gap: 1rem;
+    }
+    .bot-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: #00C853; margin-top: 6px; flex-shrink: 0;
+      box-shadow: 0 0 8px #00C853;
+    }
+    .bot-item h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.2rem; }
+    .bot-item p { font-size: 0.82rem; color: var(--muted); }
+
+    /* PRICING */
+    .pricing-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+    .price-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 2rem; position: relative;
+    }
+    .price-card.featured {
+      border-color: var(--orange);
+      background: linear-gradient(135deg, rgba(255,107,0,0.08), var(--card));
+    }
+    .featured-tag {
+      position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+      background: var(--orange); color: #fff;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 1px;
+      padding: 0.2rem 1rem; border-radius: 20px; text-transform: uppercase;
+    }
+    .price-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .price { font-size: 2.5rem; font-weight: 900; color: var(--orange); }
+    .price span { font-size: 1rem; color: var(--muted); font-weight: 400; }
+    .price-desc { color: var(--muted); font-size: 0.85rem; margin: 0.8rem 0 1.5rem; }
+    .price-features { list-style: none; }
+    .price-features li {
+      font-size: 0.9rem; padding: 0.5rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .price-features li:last-child { border-bottom: none; }
+    .price-features li::before { content: '✓'; color: var(--orange); font-weight: 700; }
+    .price-cta {
+      display: block; text-align: center;
+      background: var(--border); color: var(--text);
+      padding: 0.8rem; border-radius: 8px; font-weight: 600;
+      margin-top: 1.5rem; transition: background 0.2s;
+    }
+    .price-card.featured .price-cta { background: var(--orange); color: #fff; }
+    .price-cta:hover { background: var(--orange) !important; color: #fff !important; }
+
+    /* CTA SECTION */
+    .cta-section {
+      background: linear-gradient(135deg, rgba(255,107,0,0.15), transparent);
+      border: 1px solid rgba(255,107,0,0.2);
+      border-radius: 16px; padding: 4rem; text-align: center;
+      margin: 3rem auto; max-width: 1200px;
+    }
+    .cta-section h2 { margin-bottom: 1rem; }
+    .cta-section p { color: var(--muted); margin-bottom: 2rem; }
+
+    /* FOOTER */
+    footer {
+      background: var(--darker);
+      border-top: 1px solid var(--border);
+      padding: 3rem 5%; text-align: center;
+    }
+    .footer-logo { font-size: 1.5rem; font-weight: 900; letter-spacing: 2px; margin-bottom: 0.5rem; }
+    .footer-logo span { color: var(--orange); }
+    footer p { color: var(--muted); font-size: 0.85rem; }
+    .footer-links { display: flex; gap: 1.5rem; justify-content: center; margin: 1rem 0; flex-wrap: wrap; }
+    .footer-links a { color: var(--muted); font-size: 0.85rem; }
+    .footer-links a:hover { color: var(--orange); }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .stats-bar { gap: 2rem; }
+      .cta-section { padding: 2.5rem 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">TIGRE<span>LABS</span></div>
+  <div class="nav-links">
+    <a href="#services">Services</a>
+    <a href="#how">How It Works</a>
+    <a href="#bots">Our Bots</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact" class="nav-cta">Get Started</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">San Antonio, TX — AI Automation Studio</div>
+    <h1>Bots That Work<br><span class="highlight">While You Sleep.</span></h1>
+    <p>We build intelligent automation systems for small businesses — lead engines, marketing bots, follow-up sequences, and AI workflows that run 24/7.</p>
+    <div class="hero-ctas">
+      <a href="#contact" class="btn-primary">Start Automating →</a>
+      <a href="#bots" class="btn-secondary">See What We Build</a>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat">
+    <div class="stat-num">10+</div>
+    <div class="stat-label">Bots Deployed</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">24/7</div>
+    <div class="stat-label">Always Running</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">5+</div>
+    <div class="stat-label">Industries Served</div>
+  </div>
+  <div class="stat">
+    <div class="stat-num">100%</div>
+    <div class="stat-label">Local SA Team</div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<div class="services" id="services">
+  <div class="services-inner">
+    <p class="section-title">What We Do</p>
+    <h2>Automation for Every Part of Your Business</h2>
+    <p class="subtitle">From capturing leads to closing reviews, we automate the repetitive so you can focus on what matters.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">⚡</div>
+        <h3>Lead Capture Engine</h3>
+        <p>Capture every inquiry 24/7. Instant Telegram alerts, auto-reply emails, and CRM entry — all automated.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🔄</div>
+        <h3>Follow-Up Bots</h3>
+        <p>Never lose a hot lead. Automated follow-up sequences at 2h, 24h, and 72h keep you top of mind.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📣</div>
+        <h3>Content & Social Bots</h3>
+        <p>Auto-publish to Facebook and Instagram on a schedule. Tips, showcases, and CTAs without lifting a finger.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">⭐</div>
+        <h3>Review Automation</h3>
+        <p>Turn completed jobs into 5-star reviews automatically. 3-touch email sequence proven to get results.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🌐</div>
+        <h3>Web Design & SEO</h3>
+        <p>Fast, mobile-first websites with local SEO — structured data, location pages, and rank-ready content.</p>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🤖</div>
+        <h3>AI Chat Assistants</h3>
+        <p>Smart chatbots trained on your business — answer questions, qualify leads, and route to the right team.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <p class="section-title">Process</p>
+  <h2>Up and Running in Days, Not Months</h2>
+  <p class="subtitle">We've built the stack. We just plug it into your business.</p>
+  <div class="steps-grid">
+    <div class="step">
+      <div class="step-num">01</div>
+      <h3>Discovery Call</h3>
+      <p>30 minutes. We map your workflow, identify the biggest bottlenecks, and propose a custom bot stack.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <h3>Build & Configure</h3>
+      <p>We deploy your bots — Lead Engine, follow-up sequences, and integrations — fully configured for your business.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <h3>Launch & Monitor</h3>
+      <p>Go live in days. You get Telegram alerts, a stats dashboard, and weekly reports so you always know what's happening.</p>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <h3>Optimize & Scale</h3>
+      <p>Bots improve over time. We review performance monthly and tune them to get better results continuously.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BOTS STACK -->
+<div class="bots-section" id="bots">
+  <div class="bots-inner">
+    <p class="section-title">Live Bot Stack</p>
+    <h2>The TIGRELABS Bot Roster</h2>
+    <p class="subtitle">Each bot is purpose-built, self-healing, and runs 24/7 on your infrastructure.</p>
+    <div class="bots-list">
+      <div class="bot-item">
+        <div class="bot-dot"></div>
+        <div>
+          <h4>Lead Engine</h4>
+          <p>Central webhook hub — captures leads from any source, triggers Telegram + email instantly.</p>
+        </div>
+      </div>
+      <div class="bot-item">
+        <div class="bot-dot"></div>
+        <div>
+          <h4>Follow-Up Bot</h4>
+          <p>Monitors every lead, fires alerts at 2h / 24h / 72h if no response. No lead goes cold.</p>
+        </div>
+      </div>
+      <div class="bot-item">
+        <div class="bot-dot"></div>
+        <div>
+          <h4>Review Bot</h4>
+          <p>3-email post-project sequence. Gets Google reviews without you having to ask yourself.</p>
+        </div>
+      </div>
+      <div class="bot-item">
+        <div class="bot-dot"></div>
+        <div>
+          <h4>Content Bot</h4>
+          <p>Posts to Facebook 3x/week — tips Monday, showcase Wednesday, CTA Friday. Fully automated.</p>
+        </div>
+      </div>
+      <div class="bot-item">
+        <div class="bot-dot"></div>
+        <div>
+          <h4>Prospecting Bot</h4>
+          <p>Weekly scan for businesses without websites. Generates outreach scripts automatically.</p>
+        </div>
+      </div>
+      <div class="bot-item">
+        <div class="bot-dot"></div>
+        <div>
+          <h4>AI Chat Assistant</h4>
+          <p>Trained on your services. Answers questions, captures names and phones, routes to you via Telegram.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRICING -->
+<section id="pricing" style="max-width:1200px; margin:0 auto; padding:5rem 5%;">
+  <p class="section-title">Pricing</p>
+  <h2>Simple, Transparent Pricing</h2>
+  <p class="subtitle">No bloated retainers. Pay for what you actually need.</p>
+  <div class="pricing-grid">
+    <div class="price-card">
+      <h3>Starter</h3>
+      <div class="price">$497 <span>/ one-time</span></div>
+      <p class="price-desc">Get the foundation running fast.</p>
+      <ul class="price-features">
+        <li>Lead Engine setup</li>
+        <li>Contact form integration</li>
+        <li>Telegram alerts</li>
+        <li>Auto-reply email</li>
+        <li>1 month support</li>
+      </ul>
+      <a href="#contact" class="price-cta">Get Started</a>
+    </div>
+    <div class="price-card featured">
+      <div class="featured-tag">Most Popular</div>
+      <h3>Growth Stack</h3>
+      <div class="price">$1,497 <span>/ one-time</span></div>
+      <p class="price-desc">Full bot stack for a growing business.</p>
+      <ul class="price-features">
+        <li>Everything in Starter</li>
+        <li>Follow-Up Bot (2h/24h/72h)</li>
+        <li>Review Automation Bot</li>
+        <li>Content Bot (3x/week)</li>
+        <li>AI Chat Assistant</li>
+        <li>3 months support</li>
+      </ul>
+      <a href="#contact" class="price-cta">Get Started</a>
+    </div>
+    <div class="price-card">
+      <h3>Custom</h3>
+      <div class="price">Custom</div>
+      <p class="price-desc">Built exactly for your workflow.</p>
+      <ul class="price-features">
+        <li>Everything in Growth Stack</li>
+        <li>Custom bot development</li>
+        <li>CRM integration</li>
+        <li>Trading & monitor bots</li>
+        <li>Prospecting automation</li>
+        <li>Ongoing retainer available</li>
+      </ul>
+      <a href="#contact" class="price-cta">Let's Talk</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section" id="contact">
+  <p class="section-title">Ready to Automate?</p>
+  <h2>Let's Build Your Bot Stack</h2>
+  <p>Free 30-min discovery call. We'll map out exactly what to automate first for the biggest ROI.</p>
+  <div style="display:flex; gap:1rem; justify-content:center; flex-wrap:wrap;">
+    <a href="https://wa.me/12102647894" class="btn-primary" target="_blank">WhatsApp Roberto →</a>
+    <a href="mailto:roberto.martinezconsultor@gmail.com" class="btn-secondary">Send Email</a>
+  </div>
+  <p style="margin-top:1.5rem; font-size:0.85rem; color:var(--muted);">San Antonio, TX &nbsp;·&nbsp; roberto.martinezconsultor@gmail.com</p>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">TIGRE<span>LABS</span></div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#bots">Our Bots</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <p>© 2026 TIGRELABS · San Antonio, TX · AI Automation & Bot Development</p>
+  <p style="margin-top:0.5rem;">Built by bots. Powered by intelligence.</p>
+</footer>
+
+</body>
+</html>
